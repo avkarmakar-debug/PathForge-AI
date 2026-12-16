@@ -1,0 +1,6 @@
+{
+  "name": "PathForge AI",
+  "description": "AI-Powered Education & Career Intelligence Platform for student performance analytics, university admissions matching, resume optimization, career mapping, personalized learning roadmaps, and mock interview coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

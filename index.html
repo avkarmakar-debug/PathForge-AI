@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6C50F6" />
+    <script>
+      (function () {
+        var ids = [
+          'lavender-press',
+          'newsprint',
+          'night-edition',
+          'gazette-mono',
+          'swiss-poster',
+          'forest-ochre',
+          'riso-pastel',
+          'oxford-ledger',
+          'blueprint-cyanotype',
+          'midnight-cobalt',
+          'okabe-ito',
+        ];
+        var t = 'lavender-press';
+        try {
+          var s = localStorage.getItem('pathforge_theme_v1');
+          if (ids.indexOf(s) > -1) t = s;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <title>PathForge AI — Education &amp; Career Intelligence Platform</title>
+    <meta name="description" content="AI-Powered Education & Career Intelligence Platform for student performance analytics, university admissions matching, resume optimization, career mapping, personalized learning roadmaps, and mock interview coaching." />
+    <meta property="og:title" content="PathForge AI — Education &amp; Career Intelligence Platform" />
+    <meta property="og:description" content="AI-Powered Education & Career Intelligence Platform for student performance analytics, university admissions matching, resume optimization, career mapping, personalized learning roadmaps, and mock interview coaching." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--paper)] text-[var(--ink)] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
