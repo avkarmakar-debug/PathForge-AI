@@ -101,6 +101,25 @@ async function createServer() {
     res.json({ ok: true, geminiConfigured: hasKey });
   });
 
+  app.get('/api/submission-kit.zip', (_req, res) => {
+    const candidates = [
+      path.resolve(
+        __dirname,
+        '.aistudio/artifacts/computer_use/PathForge-AI-Submission-Kit.zip'
+      ),
+      path.resolve(
+        process.cwd(),
+        '.aistudio/artifacts/computer_use/PathForge-AI-Submission-Kit.zip'
+      ),
+    ];
+    const zipPath = candidates.find((p) => fs.existsSync(p));
+    if (!zipPath) {
+      res.status(404).json({ error: 'Submission kit archive not found.' });
+      return;
+    }
+    res.download(zipPath, 'PathForge-AI-Submission-Kit.zip');
+  });
+
   // 1. AI Admission Assistant - University Matching
   app.post('/api/admissions/match', async (req, res) => {
     try {
